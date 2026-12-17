@@ -1,3 +1,4 @@
+[![M8ven Score](https://m8ven.ai/badge/mcp/rahulbeniwal26119-postgres-mcp-ecjzdq?v=e6daeb79590457c4676fcacb90a273d6)](https://m8ven.ai/mcp/rahulbeniwal26119-postgres-mcp-ecjzdq?s=readme)
 # safedb-mcp
 
 A read-only Postgres [MCP](https://modelcontextprotocol.io) server, written in Go.
