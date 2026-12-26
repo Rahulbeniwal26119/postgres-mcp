@@ -388,8 +388,8 @@ container stays up for ~15s after a run to clean up, then removes itself.
 
 ### Eval
 
-`cmd/analyst/eval_test.go` asks the analyst 10 Pagila questions with known answers, using the real
-model, and passes when at least 8 are right. It calls the model API, which costs money, so it's
+`cmd/analyst/eval_test.go` asks the analyst 20 Pagila questions with known answers, using the real
+model, and passes when at least 16 are right. It calls the model API, which costs money, so it's
 skipped unless `ANALYST_EVAL=1`. Unlike the other tests, it uses the Compose Postgres:
 
 ```bash
@@ -399,8 +399,8 @@ ANALYST_EVAL=1 DATABASE_URL=postgres://readonly:readonly@localhost:5433/pagila \
   go test ./cmd/analyst -run TestEval -v -count=1
 ```
 
-It builds safedb-mcp itself. `-v` prints a `pass`/`FAIL` line per question with its token counts,
-then the totals. To evaluate another model, set `ANALYST_PROVIDER` and `ANALYST_MODEL` as for the
+It builds safedb-mcp itself. `-v` prints `pass` or `FAIL` for each question with the expected value, the answer
+and its token counts, then the totals. To evaluate another model, set `ANALYST_PROVIDER` and `ANALYST_MODEL` as for the
 [analyst](#analyst-agent).
 
 ## Project layout
