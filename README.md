@@ -403,6 +403,10 @@ It builds safedb-mcp itself. `-v` prints `pass` or `FAIL` for each question with
 and its token counts, then the totals. To evaluate another model, set `ANALYST_PROVIDER` and `ANALYST_MODEL` as for the
 [analyst](#analyst-agent).
 
+| Date | Model | Passed | Tokens in / out | Full output |
+|---|---|---|---|---|
+| 2026-12-26 | OpenAI `gpt-5.5-2026-04-23` | 20/20 | 60,351 / 2,809 | [log](evals/2026-12-26-gpt-5.5-2026-04-23.txt) |
+
 ## Project layout
 
 ```

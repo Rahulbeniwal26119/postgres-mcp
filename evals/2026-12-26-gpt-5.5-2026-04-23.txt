@@ -1,0 +1,141 @@
+=== RUN   TestEval
+{"time":"2026-12-26T21:23:10.797972171+05:30","level":"INFO","msg":"starting","version":"v0.1.1-0.20261226154602-4349f9125b2c"}
+    eval_test.go:62: provider openai, model gpt-5.5-2026-04-23
+{"time":"2026-12-26T21:23:13.909513887+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":129.123877}
+{"time":"2026-12-26T21:23:13.909889471+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":128.817082}
+{"time":"2026-12-26T21:23:13.910211656+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":128.645361}
+{"time":"2026-12-26T21:23:13.91087533+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":128.618249}
+{"time":"2026-12-26T21:23:14.191030556+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":0.900949}
+{"time":"2026-12-26T21:23:15.21195939+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.actor"},"duration_ms":5.131873}
+{"time":"2026-12-26T21:23:15.823941594+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.film"},"duration_ms":2.27711}
+{"time":"2026-12-26T21:23:15.823961401+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.film"},"duration_ms":2.665769}
+{"time":"2026-12-26T21:23:15.824204898+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.rental"},"duration_ms":2.427432}
+{"time":"2026-12-26T21:23:16.231767553+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"film"},"duration_ms":1.035001}
+{"time":"2026-12-26T21:23:16.23311529+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"category"},"duration_ms":0.706926}
+{"time":"2026-12-26T21:23:16.234279383+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"film_category"},"duration_ms":0.535775}
+{"time":"2026-12-26T21:23:16.83199241+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT first_name || ' ' || last_name AS full_name, COUNT(*) AS actor_count\nFROM public.actor\nGROUP BY first_name, last_name\nHAVING COUNT(*) > 1\nORDER BY actor_count DESC, full_name;"},"duration_ms":3.710427,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:17.466346946+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT COUNT(*) AS film_count FROM public.film;"},"duration_ms":1.570886,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:17.468638192+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT count(*) AS pg_13_count FROM public.film WHERE rating = 'PG-13';"},"duration_ms":2.086142,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:17.676302516+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT COUNT(*) AS not_returned_count FROM public.rental WHERE return_date IS NULL"},"duration_ms":6.220555,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:18.072345329+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT c.name AS category, ROUND(AVG(f.length)::numeric, 2) AS average_length\nFROM public.category c\nJOIN public.film_category fc ON fc.category_id = c.category_id\nJOIN public.film f ON f.film_id = fc.film_id\nGROUP BY c.category_id, c.name\nORDER BY AVG(f.length) DESC\nLIMIT 1;"},"duration_ms":6.502684,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:19.750143438+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":1.187738}
+{"time":"2026-12-26T21:23:19.911836028+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":1.354901}
+{"time":"2026-12-26T21:23:20.334509407+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":0.979567}
+{"time":"2026-12-26T21:23:20.710976373+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":0.900128}
+{"time":"2026-12-26T21:23:21.146603453+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.film"},"duration_ms":0.625984}
+{"time":"2026-12-26T21:23:21.147790198+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.inventory"},"duration_ms":0.583684}
+{"time":"2026-12-26T21:23:21.361596519+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":0.942678}
+{"time":"2026-12-26T21:23:21.766456116+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.film"},"duration_ms":0.748964}
+{"time":"2026-12-26T21:23:21.958331563+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.rental"},"duration_ms":0.63447}
+{"time":"2026-12-26T21:23:22.576457978+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT COUNT(*) AS films_without_inventory\nFROM public.film f\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM public.inventory i\n  WHERE i.film_id = f.film_id\n);"},"duration_ms":4.241824,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:22.695717008+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.customer_safe"},"duration_ms":0.553909}
+{"time":"2026-12-26T21:23:23.194639868+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"sales_by_film_category"},"duration_ms":0.601167}
+{"time":"2026-12-26T21:23:23.195333859+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"payment"},"duration_ms":0.37849}
+{"time":"2026-12-26T21:23:23.195767873+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"category"},"duration_ms":0.215804}
+{"time":"2026-12-26T21:23:23.401665514+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT ROUND(AVG(rental_rate), 2) AS average_rental_rate FROM public.film;"},"duration_ms":2.958568,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:23.414773824+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT to_char(date_trunc('month', rental_date), 'YYYY-MM') AS month, count(*) AS rental_count\nFROM public.rental\nGROUP BY date_trunc('month', rental_date)\nORDER BY rental_count DESC, month ASC\nLIMIT 1;"},"duration_ms":15.926705,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:24.251971613+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT count(*) AS active_customers FROM public.customer_safe WHERE active = 1;"},"duration_ms":2.987993,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:24.883396335+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT category, total_sales\nFROM sales_by_film_category\nORDER BY total_sales DESC\nLIMIT 1;"},"duration_ms":53.640334,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:25.035812299+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":1.051642}
+{"time":"2026-12-26T21:23:26.060419842+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":1.00766}
+{"time":"2026-12-26T21:23:26.069894358+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":0.886984}
+{"time":"2026-12-26T21:23:26.481210942+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"payment"},"duration_ms":0.721723}
+{"time":"2026-12-26T21:23:26.481958975+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"customer_safe"},"duration_ms":0.407324}
+{"time":"2026-12-26T21:23:27.093215217+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":0.959278}
+{"time":"2026-12-26T21:23:27.506316328+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.film"},"duration_ms":0.810349}
+{"time":"2026-12-26T21:23:27.89778807+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"customer_safe"},"duration_ms":0.708118}
+{"time":"2026-12-26T21:23:27.898583501+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"country"},"duration_ms":0.401022}
+{"time":"2026-12-26T21:23:27.899108826+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"city"},"duration_ms":0.264917}
+{"time":"2026-12-26T21:23:27.906703558+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":0.9174}
+{"time":"2026-12-26T21:23:28.116952097+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT customer_id, SUM(amount) AS total_spent\nFROM payment\nGROUP BY customer_id\nORDER BY total_spent DESC, customer_id ASC\nLIMIT 1"},"duration_ms":13.112659,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:28.511531246+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.payment"},"duration_ms":0.638306}
+{"time":"2026-12-26T21:23:29.15029491+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT count(*) AS film_count\nFROM public.film\nWHERE special_features @> ARRAY['Deleted Scenes'];"},"duration_ms":3.952592,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:29.547175434+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.customer_safe"},"duration_ms":0.759013}
+{"time":"2026-12-26T21:23:29.547875917+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.rental"},"duration_ms":0.305713}
+{"time":"2026-12-26T21:23:29.55330067+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT co.country, COUNT(*) AS customer_count\nFROM customer_safe cu\nJOIN city ci ON cu.city_id = ci.city_id\nJOIN country co ON ci.country_id = co.country_id\nGROUP BY co.country\nORDER BY customer_count DESC, co.country\nLIMIT 1"},"duration_ms":6.623801,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:30.172373811+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT COALESCE(SUM(amount), 0)::numeric(12,2) AS total_amount\nFROM public.payment\nWHERE payment_date >= TIMESTAMPTZ '2023-01-01 00:00:00+00'\n  AND payment_date <  TIMESTAMPTZ '2024-01-01 00:00:00+00';"},"duration_ms":11.532475,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:30.760407447+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":0.999865}
+{"time":"2026-12-26T21:23:31.204325614+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT c.first_name, c.last_name, COUNT(*) AS rental_count\nFROM public.rental r\nJOIN public.customer_safe c ON c.customer_id = r.customer_id\nGROUP BY c.customer_id, c.first_name, c.last_name\nORDER BY rental_count DESC\nLIMIT 1"},"duration_ms":13.072402,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:31.80641087+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":0.883396}
+{"time":"2026-12-26T21:23:32.210598306+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.actor"},"duration_ms":0.685896}
+{"time":"2026-12-26T21:23:32.211167994+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.film_actor"},"duration_ms":0.281197}
+{"time":"2026-12-26T21:23:32.418719577+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":0.9491}
+{"time":"2026-12-26T21:23:32.608161881+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":0.870392}
+{"time":"2026-12-26T21:23:33.040270834+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.rental"},"duration_ms":0.525205}
+{"time":"2026-12-26T21:23:33.854688497+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.film"},"duration_ms":0.647254}
+{"time":"2026-12-26T21:23:34.055529987+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT a.actor_id, a.first_name, a.last_name, COUNT(fa.film_id) AS film_count\nFROM public.actor a\nJOIN public.film_actor fa ON fa.actor_id = a.actor_id\nGROUP BY a.actor_id, a.first_name, a.last_name\nORDER BY film_count DESC, a.actor_id\nLIMIT 10"},"duration_ms":3.219296,"rows":10,"truncated":false}
+{"time":"2026-12-26T21:23:34.070874801+05:30","level":"INFO","msg":"tool call","tool":"list_tables","args":{},"duration_ms":1.007349}
+{"time":"2026-12-26T21:23:34.468921732+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.film"},"duration_ms":0.660459}
+{"time":"2026-12-26T21:23:34.47030733+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.inventory"},"duration_ms":0.551444}
+{"time":"2026-12-26T21:23:34.471119453+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"public.rental"},"duration_ms":0.419095}
+{"time":"2026-12-26T21:23:34.668849599+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT COUNT(*) AS customers_over_50_rentals\nFROM (\n  SELECT customer_id\n  FROM public.rental\n  GROUP BY customer_id\n  HAVING COUNT(*) > 50\n) AS customer_rental_counts;"},"duration_ms":7.064246,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:35.303639541+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT count(*) AS films_longer_than_180_minutes FROM public.film WHERE length > 180;"},"duration_ms":1.476339,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:35.693249462+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"rental"},"duration_ms":0.577262}
+{"time":"2026-12-26T21:23:35.693832134+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"inventory"},"duration_ms":0.243357}
+{"time":"2026-12-26T21:23:35.694406361+05:30","level":"INFO","msg":"tool call","tool":"describe_table","args":{"table":"film"},"duration_ms":0.302558}
+{"time":"2026-12-26T21:23:37.756396882+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT COUNT(*) AS late_returned_rentals\nFROM rental r\nJOIN inventory i ON r.inventory_id = i.inventory_id\nJOIN film f ON i.film_id = f.film_id\nWHERE r.return_date IS NOT NULL\n  AND r.return_date - r.rental_date > f.rental_duration * INTERVAL '1 day';"},"duration_ms":17.757398,"rows":1,"truncated":false}
+{"time":"2026-12-26T21:23:37.956117961+05:30","level":"INFO","msg":"tool call","tool":"query","args":{"sql":"SELECT f.title, COUNT(*) AS rental_count\nFROM public.rental r\nJOIN public.inventory i ON r.inventory_id = i.inventory_id\nJOIN public.film f ON i.film_id = f.film_id\nGROUP BY f.film_id, f.title\nORDER BY COUNT(*) DESC, f.title\nLIMIT 10;"},"duration_ms":15.377806,"rows":10,"truncated":false}
+    eval_test.go:91: pass  How many films are in the catalog?
+              want ["1000"], 2872 in 72 out, error: <nil>
+              answer: There are 1,000 films in the catalog.
+    eval_test.go:91: pass  How many rentals have not been returned yet?
+              want ["241"], 2675 in 92 out, error: <nil>
+              answer: 241 rentals have not been returned yet.
+    eval_test.go:91: pass  Which film category brings in the most revenue?
+              want ["action"], 3020 in 185 out, error: <nil>
+              answer: The film category that brings in the most revenue is **Action**, with total sales of **26,505.44**.
+    eval_test.go:91: pass  Which actor appears in the most films?
+              want ["gina degeneres"], 2962 in 169 out, error: <nil>
+              answer: GINA DEGENERES appears in the most films, with 42 films.
+    eval_test.go:91: pass  What is the most rented film?
+              want ["cat coneheads"], 3735 in 200 out, error: <nil>
+              answer: The most rented film is **CAT CONEHEADS**, with **123 rentals**.
+    eval_test.go:91: pass  How many films are rated PG-13?
+              want ["223"], 2886 in 80 out, error: <nil>
+              answer: There are 223 films rated PG-13.
+    eval_test.go:91: pass  What is the average rental rate of a film, to the cent?
+              want ["2.98"], 2909 in 103 out, error: <nil>
+              answer: The average rental rate of a film is **$2.98**.
+    eval_test.go:91: pass  Which month had the most rentals?
+              want ["july" "2022"], 2712 in 135 out, error: <nil>
+              answer: July 2022 had the most rentals, with 6,739 rentals.
+    eval_test.go:91: pass  How many customers are active?
+              want ["966"], 2662 in 90 out, error: <nil>
+              answer: There are 966 active customers.
+    eval_test.go:91: pass  What is the ID of the customer who has spent the most in total?
+              want ["526"], 3150 in 151 out, error: <nil>
+              answer: The customer who has spent the most in total is customer ID 526, with total spending of 358.12.
+    eval_test.go:91: pass  How many films have no copies in the inventory?
+              want ["42"], 3288 in 150 out, error: <nil>
+              answer: 42 films have no copies in the inventory.
+    eval_test.go:91: pass  How many films run longer than 180 minutes?
+              want ["39"], 2894 in 80 out, error: <nil>
+              answer: 39 films run longer than 180 minutes.
+    eval_test.go:91: pass  Which country has the most customers, and how many customers are there?
+              want ["mexico" "430"], 3194 in 180 out, error: <nil>
+              answer: Mexico has the most customers, with 430 customers.
+    eval_test.go:91: pass  What was the total amount of all payments made in 2023, to the cent?
+              want ["26292.31"], 2739 in 165 out, error: <nil>
+              answer: The total amount of all payments made in 2023 was **$26,292.31**.
+    eval_test.go:91: pass  Which film category has the longest average film length, and what is that average to two decimal places?
+              want ["music" "120.49"], 3476 in 210 out, error: <nil>
+              answer: The film category with the longest average film length is **Music**, with an average length of **120.49 minutes**.
+    eval_test.go:91: pass  How many films include deleted scenes as a special feature?
+              want ["503"], 2894 in 99 out, error: <nil>
+              answer: 503 films include deleted scenes as a special feature.
+    eval_test.go:91: pass  A rental is late when the time from rental to return is longer than the film's rental duration in days. How many returned rentals were late?
+              want ["27750"], 3736 in 196 out, error: <nil>
+              answer: There were 27,750 returned rentals that were late.
+    eval_test.go:91: pass  What is the full name of the customer who has made the most rentals?
+              want ["russell brinson"], 3229 in 192 out, error: <nil>
+              answer: The customer who has made the most rentals is Russell Brinson, with 97 rentals.
+    eval_test.go:91: pass  How many customers have made more than 50 rentals?
+              want ["608"], 2717 in 125 out, error: <nil>
+              answer: 608 customers have made more than 50 rentals.
+    eval_test.go:91: pass  Which full name is shared by more than one actor?
+              want ["susan davis"], 2601 in 135 out, error: <nil>
+              answer: The full name shared by more than one actor is **SUSAN DAVIS**, appearing for **2** actors.
+    eval_test.go:94: 20/20 passed, 60351 input and 2809 output tokens in total
+--- PASS: TestEval (29.49s)
+PASS
+ok  	github.com/Rahulbeniwal26119/postgres-mcp/cmd/analyst	29.498s
